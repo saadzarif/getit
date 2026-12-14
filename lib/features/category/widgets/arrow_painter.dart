@@ -3,19 +3,16 @@ import 'package:flutter/cupertino.dart';
 class ArrowPainter extends CustomPainter {
   final double arrowLength;
   final bool isLeft;
-  ArrowPainter({
-    required this.arrowLength,
-    required this.isLeft,
-  });
+  ArrowPainter({required this.arrowLength, required this.isLeft});
 
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint1 = Paint()
-      ..color = CupertinoColors.white.withOpacity(0.75)
+      ..color = CupertinoColors.white.withValues(alpha: 0.75)
       ..strokeWidth = 1
       ..strokeCap = StrokeCap.round;
     final Paint paint2 = Paint()
-      ..color = CupertinoColors.white.withOpacity(0.75)
+      ..color = CupertinoColors.white.withValues(alpha: 0.75)
       ..strokeWidth = 1
       ..strokeCap = StrokeCap.round;
 
@@ -32,7 +29,9 @@ class ArrowPainter extends CustomPainter {
     !isLeft
         ? canvas.drawLine(
             Offset(
-                arrowLength - arrowWidth, size.height / 2.5 - arrowWidth / 2),
+              arrowLength - arrowWidth,
+              size.height / 2.5 - arrowWidth / 2,
+            ),
             Offset(arrowLength, size.height / 2),
             paint2,
           )
@@ -41,7 +40,9 @@ class ArrowPainter extends CustomPainter {
         ? canvas.drawLine(
             Offset(arrowLength, size.height / 2),
             Offset(
-                arrowLength - arrowWidth, size.height / 1.5 + arrowWidth / 2),
+              arrowLength - arrowWidth,
+              size.height / 1.5 + arrowWidth / 2,
+            ),
             paint2,
           )
         : null;

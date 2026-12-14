@@ -3,11 +3,11 @@ import 'package:flutter/rendering.dart';
 
 class ProductListItemWrapper extends StatefulWidget {
   const ProductListItemWrapper({
-    Key? key,
+    super.key,
     required this.child,
     this.keepAlive = false,
     this.scrollDirection = ScrollDirection.forward,
-  }) : super(key: key);
+  });
 
   final Widget child;
   final bool keepAlive;
@@ -34,8 +34,8 @@ class _ProductListItemWrapperState extends State<ProductListItemWrapper>
 
     final AlignmentGeometry directionAlignment =
         widget.scrollDirection == ScrollDirection.forward
-            ? Alignment.bottomCenter
-            : Alignment.topCenter;
+        ? Alignment.bottomCenter
+        : Alignment.topCenter;
 
     animationController = AnimationController(
       vsync: this,
@@ -49,25 +49,27 @@ class _ProductListItemWrapperState extends State<ProductListItemWrapper>
       ),
     );
 
-    perspectiveAnimation = Tween<double>(
-      begin: perspectiveValue * perspectiveDirectionMultiplier,
-      end: 0,
-    ).animate(
-      CurvedAnimation(
-        parent: animationController,
-        curve: const Interval(0, 1, curve: Curves.easeOut),
-      ),
-    );
+    perspectiveAnimation =
+        Tween<double>(
+          begin: perspectiveValue * perspectiveDirectionMultiplier,
+          end: 0,
+        ).animate(
+          CurvedAnimation(
+            parent: animationController,
+            curve: const Interval(0, 1, curve: Curves.easeOut),
+          ),
+        );
 
-    alignmentAnimation = Tween<AlignmentGeometry>(
-      begin: directionAlignment,
-      end: Alignment.center,
-    ).animate(
-      CurvedAnimation(
-        parent: animationController,
-        curve: const Interval(0, 1, curve: Curves.easeOut),
-      ),
-    );
+    alignmentAnimation =
+        Tween<AlignmentGeometry>(
+          begin: directionAlignment,
+          end: Alignment.center,
+        ).animate(
+          CurvedAnimation(
+            parent: animationController,
+            curve: const Interval(0, 1, curve: Curves.easeOut),
+          ),
+        );
   }
 
   @override
@@ -86,10 +88,7 @@ class _ProductListItemWrapperState extends State<ProductListItemWrapper>
         transform: Matrix4.identity()
           ..setEntry(3, 1, perspectiveAnimation.value),
         alignment: alignmentAnimation.value,
-        child: Transform.scale(
-          scale: scaleAnimation.value,
-          child: child,
-        ),
+        child: Transform.scale(scale: scaleAnimation.value, child: child),
       ),
     );
   }

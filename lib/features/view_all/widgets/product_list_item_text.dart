@@ -8,10 +8,7 @@ import 'package:getit/features/home/widgets/constants.dart';
 import 'package:getit/features/view_all/widgets/product_list_item_text_wrapper.dart';
 
 class ProductListItemText extends StatelessWidget {
-  const ProductListItemText(
-    this.menuItem, {
-    Key? key,
-  }) : super(key: key);
+  const ProductListItemText(this.menuItem, {super.key});
 
   final ItemModel menuItem;
 
@@ -19,10 +16,7 @@ class ProductListItemText extends StatelessWidget {
   Widget build(BuildContext context) {
     return ProductListItemTextWrapper(
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 20.w,
-          vertical: 25.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 25.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -39,9 +33,7 @@ class ProductListItemText extends StatelessWidget {
                 color: CupertinoColors.black,
               ),
             ),
-            SizedBox(
-              height: 2.h,
-            ),
+            SizedBox(height: 2.h),
             RatingBar.builder(
               itemSize: 18,
               wrapAlignment: WrapAlignment.start,
@@ -49,17 +41,13 @@ class ProductListItemText extends StatelessWidget {
               direction: Axis.horizontal,
               allowHalfRating: true,
               itemPadding: EdgeInsets.zero,
-              unratedColor: CupertinoColors.black.withOpacity(0.1),
+              unratedColor: CupertinoColors.black.withValues(alpha: 0.1),
               ignoreGestures: true,
-              itemBuilder: (context, _) => const Icon(
-                Icons.star_rounded,
-                color: CupertinoColors.black,
-              ),
+              itemBuilder: (context, _) =>
+                  const Icon(Icons.star_rounded, color: CupertinoColors.black),
               onRatingUpdate: (rating) {},
             ),
-            SizedBox(
-              height: 2.h,
-            ),
+            SizedBox(height: 2.h),
             Text(
               "${menuItem.itemPrice.toStringAsFixed(2)} USD",
               style: context.textStyles.thin200.copyWith(

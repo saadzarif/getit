@@ -36,100 +36,113 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverPersistentHeader(
               pinned: true,
               floating: true,
-              delegate: CustomSliverDelegate(
-                expandedHeight: 260.h,
-              ),
+              delegate: CustomSliverDelegate(expandedHeight: 260.h),
             ),
             SliverList(
-              delegate: SliverChildListDelegate(
-                [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Text(
-                      'Shop by Category',
-                      style: context.textStyles.mThick.copyWith(
-                          fontSize: 22.sp, fontWeight: FontWeight.w800),
+              delegate: SliverChildListDelegate([
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text(
+                    'Shop by Category',
+                    style: context.textStyles.mThick.copyWith(
+                      fontSize: 22.sp,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                  SizedBox(
-                    height: 10.h,
+                ),
+                SizedBox(height: 10.h),
+                SizedBox(
+                  height: 80.h,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
+                    itemCount: categories.length,
+                    itemBuilder: (context, index) {
+                      return CategoryItem(index: index);
+                    },
                   ),
-                  SizedBox(
-                    height: 80.h,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      itemCount: categories.length,
-                      itemBuilder: (context, index) {
-                        return CategoryItem(index: index);
-                      },
-                    ),
-                  ),
-                  SizedBox(
-                    height: 20.h,
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                ),
+                SizedBox(height: 20.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
                           'Recommended',
-                          style: context.textStyles.lThick
-                              .copyWith(fontSize: 23.sp),
-                        ),
-                        CupertinoButton(
-                          onPressed: () {
-                            Navigator.of(context).push(CupertinoPageRoute(
-                              builder: (context) => const ViewAllScreen(),
-                            ));
-                          },
-                          alignment: Alignment.centerRight,
-                          padding: EdgeInsets.zero,
-                          child: Text(
-                            'View all',
-                            style: context.textStyles.sThick
-                                .copyWith(color: const Color(0xff9daf9b)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.textStyles.lThick.copyWith(
+                            fontSize: 23.sp,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  ListView.builder(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    itemCount: recommendedItems.length,
-                    physics: const BouncingScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () {
-                          Navigator.of(context).push(PageRouteBuilder(
-                            pageBuilder: (context, animation,
-                                    secondaryAnimation) =>
-                                ProductScreen(product: recommendedItems[index]),
-                            transitionDuration:
-                                const Duration(milliseconds: 400),
-                            transitionsBuilder: (context, animation,
-                                secondaryAnimation, child) {
-                              return FadeTransition(
-                                opacity: animation,
-                                child: child,
-                              );
-                            },
-                          ));
-                          // Navigator.of(context).push(CupertinoPageRoute(
-                          //   builder: (context) =>
-                          //       ProductScreen(product: recommendedItems[index]),
-                          // ));
+                      ),
+                      CupertinoButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => const ViewAllScreen(),
+                            ),
+                          );
                         },
-                        child: RecommendedItemContainer(
-                            item: recommendedItems[index]),
-                      );
-                    },
-                  )
-                ],
-              ),
+                        alignment: Alignment.centerRight,
+                        padding: EdgeInsets.zero,
+                        child: Text(
+                          'View all',
+                          style: context.textStyles.sThick.copyWith(
+                            color: const Color(0xff9daf9b),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  itemCount: recommendedItems.length,
+                  physics: const BouncingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          PageRouteBuilder(
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) =>
+                                    ProductScreen(
+                                      product: recommendedItems[index],
+                                    ),
+                            transitionDuration: const Duration(
+                              milliseconds: 400,
+                            ),
+                            transitionsBuilder:
+                                (
+                                  context,
+                                  animation,
+                                  secondaryAnimation,
+                                  child,
+                                ) {
+                                  return FadeTransition(
+                                    opacity: animation,
+                                    child: child,
+                                  );
+                                },
+                          ),
+                        );
+                        // Navigator.of(context).push(CupertinoPageRoute(
+                        //   builder: (context) =>
+                        //       ProductScreen(product: recommendedItems[index]),
+                        // ));
+                      },
+                      child: RecommendedItemContainer(
+                        item: recommendedItems[index],
+                      ),
+                    );
+                  },
+                ),
+              ]),
             ),
           ],
         ),

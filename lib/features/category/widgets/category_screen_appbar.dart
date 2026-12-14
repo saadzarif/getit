@@ -23,10 +23,7 @@ CupertinoNavigationBar categoryScreenAppBar(BuildContext context, String name) {
                 color: CupertinoColors.systemGrey,
                 size: 25.sp,
               ),
-              Text(
-                'Back',
-                style: context.textStyles.thin200,
-              )
+              Text('Back', style: context.textStyles.thin200),
             ],
           ),
         ),

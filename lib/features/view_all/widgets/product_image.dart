@@ -4,13 +4,13 @@ import 'package:getit/core/models/item_model.dart';
 class ProductImage extends StatelessWidget {
   const ProductImage(
     this.recipe, {
-    Key? key,
+    super.key,
     this.imageRotationAngle = 0,
     this.imageSize,
     this.alignment = Alignment.center,
     this.hasShadow = true,
     this.shadowOffset,
-  }) : super(key: key);
+  });
 
   final ItemModel recipe;
   final double imageRotationAngle;
@@ -70,10 +70,8 @@ class ProductImage extends StatelessWidget {
         tween: Tween<Offset>(begin: Offset.zero, end: shadowOffset),
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOutBack,
-        builder: (context, Offset offset, child) => Transform.translate(
-          offset: offset,
-          child: child,
-        ),
+        builder: (context, Offset offset, child) =>
+            Transform.translate(offset: offset, child: child),
         child: child,
       );
     }

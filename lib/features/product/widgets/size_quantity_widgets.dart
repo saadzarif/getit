@@ -1,17 +1,15 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:getit/core/utils/extensions/context.dart';
 
-List<Widget> sizeAndQuanityWidgets(
-    {required BuildContext context,
-    required String selectedSize,
-    required Function(String?) onValueChanged,
-    required int productQuantity,
-    required VoidCallback decreaseQuantity,
-    required VoidCallback increaseQuantity,
-
-    }) {
+List<Widget> sizeAndQuanityWidgets({
+  required BuildContext context,
+  required String selectedSize,
+  required Function(String?) onValueChanged,
+  required int productQuantity,
+  required VoidCallback decreaseQuantity,
+  required VoidCallback increaseQuantity,
+}) {
   return [
     Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -28,9 +26,7 @@ List<Widget> sizeAndQuanityWidgets(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(6.r),
             boxShadow: [
-              BoxShadow(
-                color: CupertinoColors.white.withOpacity(0.2),
-              ),
+              BoxShadow(color: CupertinoColors.white.withValues(alpha: 0.2)),
             ],
           ),
           padding: const EdgeInsets.all(3),
@@ -51,7 +47,7 @@ List<Widget> sizeAndQuanityWidgets(
                 ),
               ),
               GestureDetector(
-                onTap:increaseQuantity,
+                onTap: increaseQuantity,
                 child: const Icon(
                   CupertinoIcons.plus_app_fill,
                   color: CupertinoColors.white,
@@ -62,12 +58,10 @@ List<Widget> sizeAndQuanityWidgets(
         ),
       ],
     ),
-    SizedBox(
-      height: 16.h,
-    ),
+    SizedBox(height: 16.h),
     Center(
       child: CupertinoSlidingSegmentedControl<String>(
-        backgroundColor: CupertinoColors.white.withOpacity(0.05),
+        backgroundColor: CupertinoColors.white.withValues(alpha: 0.05),
         padding: EdgeInsets.zero,
         thumbColor: const Color(0xff9daf9b),
         // This represents the currently selected segmented control.

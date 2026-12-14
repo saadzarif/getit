@@ -1,18 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:getit/core/models/item_model.dart';
-import 'package:getit/features/home/widgets/constants.dart';
 import 'package:getit/features/product/screens/product_screen.dart';
 import 'package:getit/features/view_all/widgets/product_image.dart';
 import 'package:getit/features/view_all/widgets/product_list_item_image_wrapper.dart';
 import 'package:getit/features/view_all/widgets/product_list_item_text.dart';
 
 class ItemContainer extends StatefulWidget {
-  const ItemContainer({
-    super.key,
-    required this.item,
-    required this.invert,
-  });
+  const ItemContainer({super.key, required this.item, required this.invert});
   final ItemModel item;
   final bool invert;
 
@@ -29,20 +24,17 @@ class _ItemContainerState extends State<ItemContainer> {
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
       child: GestureDetector(
         onTap: () {
-          Navigator.of(context).push(PageRouteBuilder(
-            pageBuilder: (context, animation,
-                    secondaryAnimation) =>
-                ProductScreen(product: widget.item),
-            transitionDuration:
-                const Duration(milliseconds: 400),
-            transitionsBuilder: (context, animation,
-                secondaryAnimation, child) {
-              return FadeTransition(
-                opacity: animation,
-                child: child,
-              );
-            },
-          ));
+          Navigator.of(context).push(
+            PageRouteBuilder(
+              pageBuilder: (context, animation, secondaryAnimation) =>
+                  ProductScreen(product: widget.item),
+              transitionDuration: const Duration(milliseconds: 400),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                    return FadeTransition(opacity: animation, child: child);
+                  },
+            ),
+          );
           // Navigator.of(context).push(CupertinoPageRoute(
           //   builder: (context) => ProductScreen(product: widget.item),
           // ));
@@ -61,7 +53,7 @@ class _ItemContainerState extends State<ItemContainer> {
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: [
                       BoxShadow(
-                        color: CupertinoColors.white.withOpacity(0.5),
+                        color: CupertinoColors.white.withValues(alpha: 0.5),
                         blurRadius: 3,
                         offset: const Offset(0, 2),
                       ),
@@ -92,10 +84,7 @@ class _ItemContainerState extends State<ItemContainer> {
             Row(
               children: [
                 if (widget.invert) Expanded(flex: 5, child: Container()),
-                Expanded(
-                  flex: 4,
-                  child: ProductListItemText(widget.item),
-                ),
+                Expanded(flex: 4, child: ProductListItemText(widget.item)),
                 if (!widget.invert) Expanded(flex: 2, child: Container()),
               ],
             ),

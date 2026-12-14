@@ -6,7 +6,7 @@ import 'package:getit/core/models/item_model.dart';
 import 'package:getit/core/utils/extensions/context.dart';
 
 class ProductPrimaryDetails extends StatelessWidget {
-  const ProductPrimaryDetails({super.key,required this.product,});
+  const ProductPrimaryDetails({super.key, required this.product});
   final ItemModel product;
   @override
   Widget build(BuildContext context) {
@@ -18,19 +18,11 @@ class ProductPrimaryDetails extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                product.itemName,
-                style: context.textStyles.mThick,
-              ),
-              Text(
-                product.itemBrand,
-                style: context.textStyles.mThick,
-              ),
+              Text(product.itemName, style: context.textStyles.mThick),
+              Text(product.itemBrand, style: context.textStyles.mThick),
             ],
           ),
-          SizedBox(
-            height: 8.h,
-          ),
+          SizedBox(height: 8.h),
           RatingBar.builder(
             itemSize: 18,
             wrapAlignment: WrapAlignment.start,
@@ -38,17 +30,13 @@ class ProductPrimaryDetails extends StatelessWidget {
             direction: Axis.horizontal,
             allowHalfRating: true,
             itemPadding: EdgeInsets.zero,
-            unratedColor: CupertinoColors.black.withOpacity(0.1),
+            unratedColor: CupertinoColors.black.withValues(alpha: 0.1),
             ignoreGestures: true,
-            itemBuilder: (context, _) => const Icon(
-              Icons.star_rounded,
-              color: CupertinoColors.black,
-            ),
+            itemBuilder: (context, _) =>
+                const Icon(Icons.star_rounded, color: CupertinoColors.black),
             onRatingUpdate: (rating) {},
           ),
-          SizedBox(
-            height: 2.h,
-          ),
+          SizedBox(height: 2.h),
           Text(
             "${product.itemPrice.toStringAsFixed(2)} USD",
             style: context.textStyles.thin200.copyWith(

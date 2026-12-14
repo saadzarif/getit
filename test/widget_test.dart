@@ -1,30 +1,50 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:getit/features/home/screens/home_screen.dart';
 import 'package:getit/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('app shows the welcome screen and opens home', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 712);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Welcome to GetIt.'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 3200));
+    await tester.pump(const Duration(milliseconds: 1200));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Recommended'), findsOneWidget);
+
+    // Complete the splash animation's delayed reverse callback.
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('view all search ignores letter case', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 712);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const MyApp());
+    await tester.pump(const Duration(milliseconds: 3200));
+    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pump(const Duration(seconds: 2));
+
+    await tester.tap(find.text('View all'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).last, 'URBAN PULSE');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Urban Pulse'), findsOneWidget);
+    expect(find.text('Velocity Stride'), findsNothing);
   });
 }

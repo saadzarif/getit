@@ -7,10 +7,7 @@ import 'package:getit/core/utils/extensions/context.dart';
 import 'package:getit/features/home/widgets/constants.dart';
 
 class RecommendedItemContainer extends StatelessWidget {
-  const RecommendedItemContainer({
-    super.key,
-    required this.item,
-  });
+  const RecommendedItemContainer({super.key, required this.item});
   final ItemModel item;
 
   @override
@@ -19,7 +16,7 @@ class RecommendedItemContainer extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         Hero(
-          tag: '${item.itemName}',
+          tag: item.itemName,
           transitionOnUserGestures: true,
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
@@ -27,8 +24,9 @@ class RecommendedItemContainer extends StatelessWidget {
             height: 115.h,
             width: double.maxFinite,
             decoration: BoxDecoration(
-                color: const Color(0xff9daf9b),
-                borderRadius: BorderRadius.circular(16.r)),
+              color: const Color(0xff9daf9b),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               // mainAxisAlignment: MainAxisAlignment.center,
@@ -45,9 +43,7 @@ class RecommendedItemContainer extends StatelessWidget {
                     color: CupertinoColors.white,
                   ),
                 ),
-                SizedBox(
-                  height: 2.h,
-                ),
+                SizedBox(height: 2.h),
                 RatingBar.builder(
                   itemSize: 18,
                   wrapAlignment: WrapAlignment.start,
@@ -55,7 +51,7 @@ class RecommendedItemContainer extends StatelessWidget {
                   direction: Axis.horizontal,
                   allowHalfRating: true,
                   itemPadding: EdgeInsets.zero,
-                  unratedColor: CupertinoColors.white.withOpacity(0.1),
+                  unratedColor: CupertinoColors.white.withValues(alpha: 0.1),
                   ignoreGestures: true,
                   itemBuilder: (context, _) => const Icon(
                     Icons.star_rounded,
@@ -63,9 +59,7 @@ class RecommendedItemContainer extends StatelessWidget {
                   ),
                   onRatingUpdate: (rating) {},
                 ),
-                SizedBox(
-                  height: 2.h,
-                ),
+                SizedBox(height: 2.h),
                 Text(
                   "${item.itemPrice.toStringAsFixed(2)} USD",
                   style: context.textStyles.thin200.copyWith(
@@ -85,12 +79,9 @@ class RecommendedItemContainer extends StatelessWidget {
           child: Hero(
             tag: item.itemImage,
             transitionOnUserGestures: true,
-            child: Image.asset(
-              item.itemImage,
-              fit: BoxFit.contain,
-            ),
+            child: Image.asset(item.itemImage, fit: BoxFit.contain),
           ),
-        )
+        ),
       ],
     );
   }

@@ -1,6 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:getit/core/models/item_model.dart';
 import 'package:getit/core/utils/extensions/context.dart';
@@ -12,10 +10,7 @@ import 'package:like_button/like_button.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class CategoryScreen extends StatefulWidget {
-  const CategoryScreen({
-    super.key,
-    required this.categoryName,
-  });
+  const CategoryScreen({super.key, required this.categoryName});
   final String categoryName;
   @override
   State<CategoryScreen> createState() => _CategoryScreenState();
@@ -24,9 +19,7 @@ class CategoryScreen extends StatefulWidget {
 class _CategoryScreenState extends State<CategoryScreen> {
   late List<ItemModel> categoryItems;
   int currentIndex = 0;
-  final PageController pageController = PageController(
-    initialPage: 0,
-  );
+  final PageController pageController = PageController(initialPage: 0);
   // SMIInput<bool>? input;
   // Artboard? artboard;
   // String assetPath = 'assets/riv/like_button.riv';
@@ -63,22 +56,23 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     List<GlobalKey<LikeButtonState>> globalKeys = List.generate(
-        categoryItems.length, (index) => GlobalKey<LikeButtonState>());
+      categoryItems.length,
+      (index) => GlobalKey<LikeButtonState>(),
+    );
     return CupertinoPageScaffold(
       backgroundColor: const Color(0xff9daf9b),
-      navigationBar: categoryScreenAppBar(
-        context,
-        widget.categoryName,
-      ),
+      navigationBar: categoryScreenAppBar(context, widget.categoryName),
       child: SafeArea(
         child: Column(
           children: [
             Container(
               height: 450.h,
               decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius:
-                      BorderRadius.vertical(bottom: Radius.circular(18.r))),
+                color: CupertinoColors.white,
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(18.r),
+                ),
+              ),
               child: PageView.builder(
                 itemCount: categoryItems.length,
                 controller: pageController,
@@ -93,9 +87,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: 30.h,
-                        ),
+                        SizedBox(height: 30.h),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -111,9 +103,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                 onTap: (isLiked) async {
                                   setState(() {
                                     items
-                                            .where((element) =>
-                                                element.itemName ==
-                                                categoryItems[index].itemName)
+                                            .where(
+                                              (element) =>
+                                                  element.itemName ==
+                                                  categoryItems[index].itemName,
+                                            )
                                             .first
                                             .isFavorite =
                                         !categoryItems[index].isFavorite;
@@ -144,21 +138,15 @@ class _CategoryScreenState extends State<CategoryScreen> {
                             ),
                           ],
                         ),
-                        SizedBox(
-                          height: 15.h,
-                        ),
-                        ProductPrimaryDetails(
-                          product: categoryItems[index],
-                        ),
+                        SizedBox(height: 15.h),
+                        ProductPrimaryDetails(product: categoryItems[index]),
                       ],
                     ),
                   );
                 },
               ),
             ),
-            SizedBox(
-              height: 30.h,
-            ),
+            SizedBox(height: 30.h),
             Container(
               height: 100.h,
               padding: EdgeInsets.symmetric(horizontal: 8.w),
@@ -171,9 +159,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       setState(() {
                         currentIndex--;
                       });
-                      pageController.animateToPage(currentIndex,
-                          duration: const Duration(milliseconds: 600),
-                          curve: Curves.fastEaseInToSlowEaseOut);
+                      pageController.animateToPage(
+                        currentIndex,
+                        duration: const Duration(milliseconds: 600),
+                        curve: Curves.fastEaseInToSlowEaseOut,
+                      );
                     },
                     child: CustomPaint(
                       size: Size(40.w, 25.h),
@@ -186,7 +176,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     count: categoryItems.length,
                     effect: WormEffect(
                       activeDotColor: const Color(0xff4a756e),
-                      dotColor: CupertinoColors.white.withOpacity(0.5),
+                      dotColor: CupertinoColors.white.withValues(alpha: 0.5),
                       spacing: 10,
                       dotHeight: 8.h,
                       dotWidth: 8.h,
@@ -198,9 +188,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       setState(() {
                         currentIndex++;
                       });
-                      pageController.animateToPage(currentIndex,
-                          duration: const Duration(milliseconds: 600),
-                          curve: Curves.fastEaseInToSlowEaseOut);
+                      pageController.animateToPage(
+                        currentIndex,
+                        duration: const Duration(milliseconds: 600),
+                        curve: Curves.fastEaseInToSlowEaseOut,
+                      );
                     },
                     child: CustomPaint(
                       size: Size(40.w, 25.h),
@@ -209,7 +201,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   ),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),
