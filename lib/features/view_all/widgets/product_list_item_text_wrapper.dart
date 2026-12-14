@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ProductListItemTextWrapper extends StatefulWidget {
-  const ProductListItemTextWrapper({
-    Key? key,
-    required this.child,
-  }) : super(key: key);
+  const ProductListItemTextWrapper({super.key, required this.child});
 
   final Widget child;
 
@@ -26,15 +23,13 @@ class _ProductListItemTextWrapperState extends State<ProductListItemTextWrapper>
       duration: const Duration(milliseconds: 700),
     )..forward();
 
-    offsetAnimation = Tween<Offset>(
-      begin: const Offset(0, -30),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(
-        parent: animationController,
-        curve: const Interval(0.3, 1, curve: Curves.easeOutBack),
-      ),
-    );
+    offsetAnimation =
+        Tween<Offset>(begin: const Offset(0, -30), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: animationController,
+            curve: const Interval(0.3, 1, curve: Curves.easeOutBack),
+          ),
+        );
   }
 
   @override
@@ -49,10 +44,7 @@ class _ProductListItemTextWrapperState extends State<ProductListItemTextWrapper>
       animation: animationController,
       child: widget.child,
       builder: (context, child) {
-        return Transform.translate(
-          offset: offsetAnimation.value,
-          child: child,
-        );
+        return Transform.translate(offset: offsetAnimation.value, child: child);
       },
     );
   }

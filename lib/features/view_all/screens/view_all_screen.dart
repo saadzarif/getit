@@ -30,52 +30,56 @@ class _ViewAllScreenState extends State<ViewAllScreen> {
     List<ItemModel> filteredItems = filterItemsController.text.isEmpty
         ? items
         : items
-            .where(
-              (element) => element.itemName
-                  .toLowerCase()
-                  .trim()
-                  .contains(filterItemsController.text),
-            )
-            .toList();
+              .where(
+                (element) => element.itemName.toLowerCase().trim().contains(
+                  filterItemsController.text.toLowerCase().trim(),
+                ),
+              )
+              .toList();
     return CupertinoPageScaffold(
-        backgroundColor: const Color(0xff9daf9b),
-        navigationBar: viewAllScreenAppBar(
-            context: context,
-            controller: filterItemsController,
-            onChanged: (text) {
-              setState(() {});
-            }),
-        child: NotificationListener<UserScrollNotification>(
-          onNotification: (UserScrollNotification notification) {
-            if (notification.direction == ScrollDirection.forward ||
-                notification.direction == ScrollDirection.reverse) {
-              scrollDirectionNotifier.value = notification.direction;
-            }
-            return true;
-          },
-          child: ListView.builder(
-            itemCount: filteredItems.length,
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.only(
-                left: 5.w,
-                right: 5.w,
-                top: 40,
-                bottom: MediaQuery.of(context).padding.bottom + 20),
-            cacheExtent: 0,
-            itemBuilder: (context, index) {
-              return ValueListenableBuilder(
-                valueListenable: scrollDirectionNotifier,
-                builder: (context, ScrollDirection scrollDirection, child) {
-                  return ProductListItemWrapper(
-                    scrollDirection: scrollDirection,
-                    child: child!,
-                  );
-                },
-                child: ItemContainer(
-                    item: filteredItems[index], invert: index % 2 == 1),
-              );
-            },
+      backgroundColor: const Color(0xff9daf9b),
+      navigationBar: viewAllScreenAppBar(
+        context: context,
+        controller: filterItemsController,
+        onChanged: (text) {
+          setState(() {});
+        },
+      ),
+      child: NotificationListener<UserScrollNotification>(
+        onNotification: (UserScrollNotification notification) {
+          if (notification.direction == ScrollDirection.forward ||
+              notification.direction == ScrollDirection.reverse) {
+            scrollDirectionNotifier.value = notification.direction;
+          }
+          return true;
+        },
+        child: ListView.builder(
+          itemCount: filteredItems.length,
+          physics: const BouncingScrollPhysics(),
+          padding: EdgeInsets.only(
+            left: 5.w,
+            right: 5.w,
+            top: 40,
+            bottom: MediaQuery.of(context).padding.bottom + 20,
           ),
-        ));
+          cacheExtent: 0,
+          itemBuilder: (context, index) {
+            return ValueListenableBuilder(
+              valueListenable: scrollDirectionNotifier,
+              builder: (context, ScrollDirection scrollDirection, child) {
+                return ProductListItemWrapper(
+                  scrollDirection: scrollDirection,
+                  child: child!,
+                );
+              },
+              child: ItemContainer(
+                item: filteredItems[index],
+                invert: index % 2 == 1,
+              ),
+            );
+          },
+        ),
+      ),
+    );
   }
 }

@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 
 class ProductListItemImageWrapper extends StatefulWidget {
   const ProductListItemImageWrapper({
-    Key? key,
+    super.key,
     required this.child,
     this.playOnce = false,
     required this.invert,
-  }) : super(key: key);
+  });
 
   final Widget child;
   final bool playOnce;
@@ -18,7 +18,8 @@ class ProductListItemImageWrapper extends StatefulWidget {
       _ProductListItemImageWrapperState();
 }
 
-class _ProductListItemImageWrapperState extends State<ProductListItemImageWrapper>
+class _ProductListItemImageWrapperState
+    extends State<ProductListItemImageWrapper>
     with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   late final AnimationController animationController;
   late final Animation<double> scaleAnimation;
@@ -39,15 +40,13 @@ class _ProductListItemImageWrapperState extends State<ProductListItemImageWrappe
       ),
     );
 
-    rotationAnimation = Tween<double>(
-      begin: 20 * math.pi / 180,
-      end: 0,
-    ).animate(
-      CurvedAnimation(
-        parent: animationController,
-        curve: const Interval(0.3, 1, curve: Curves.easeOutBack),
-      ),
-    );
+    rotationAnimation = Tween<double>(begin: 20 * math.pi / 180, end: 0)
+        .animate(
+          CurvedAnimation(
+            parent: animationController,
+            curve: const Interval(0.3, 1, curve: Curves.easeOutBack),
+          ),
+        );
   }
 
   @override
@@ -69,12 +68,14 @@ class _ProductListItemImageWrapperState extends State<ProductListItemImageWrappe
         builder: (context, child) {
           return Transform.scale(
             scale: scaleAnimation.value,
-            alignment:
-                widget.invert ? Alignment.centerLeft : Alignment.centerRight,
+            alignment: widget.invert
+                ? Alignment.centerLeft
+                : Alignment.centerRight,
             child: Transform.rotate(
               angle: rotationAnimation.value,
-              alignment:
-                  widget.invert ? Alignment.centerLeft : Alignment.centerRight,
+              alignment: widget.invert
+                  ? Alignment.centerLeft
+                  : Alignment.centerRight,
               child: child,
             ),
           );

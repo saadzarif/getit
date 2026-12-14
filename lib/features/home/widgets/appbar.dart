@@ -14,7 +14,10 @@ class CustomSliverDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -55,30 +58,29 @@ class CustomSliverDelegate extends SliverPersistentHeaderDelegate {
                     ),
                     Text(
                       'Milan, Italy',
-                      style: context.textStyles.mRegular
-                          .copyWith(color: CupertinoColors.white),
+                      style: context.textStyles.mRegular.copyWith(
+                        color: CupertinoColors.white,
+                      ),
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: 30.h,
-                ),
+                SizedBox(height: 30.h),
                 Text(
                   'Spring Sale',
-                  style: context.textStyles.mThick
-                      .copyWith(fontSize: 26.sp, color: CupertinoColors.white),
+                  style: context.textStyles.mThick.copyWith(
+                    fontSize: 26.sp,
+                    color: CupertinoColors.white,
+                  ),
                 ),
-                SizedBox(
-                  height: 10.h,
-                ),
+                SizedBox(height: 10.h),
                 Text(
                   'Save up to \$20\non sale sneaker.',
-                  style: context.textStyles.mRegular
-                      .copyWith(color: Colors.white, height: 1.1),
+                  style: context.textStyles.mRegular.copyWith(
+                    color: Colors.white,
+                    height: 1.1,
+                  ),
                 ),
-                SizedBox(
-                  height: 25.h,
-                ),
+                SizedBox(height: 25.h),
               ],
             ),
           ),
@@ -93,32 +95,35 @@ class CustomSliverDelegate extends SliverPersistentHeaderDelegate {
               width: 300.w,
               height: 45.h,
               decoration: BoxDecoration(
-                  color: CupertinoColors.white,
-                  borderRadius: BorderRadius.circular(16.r),
-                  boxShadow: const [
-                    BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 5,
-                        spreadRadius: 3,
-                        offset: Offset(0, 3))
-                  ]),
+                color: CupertinoColors.white,
+                borderRadius: BorderRadius.circular(16.r),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 5,
+                    spreadRadius: 3,
+                    offset: Offset(0, 3),
+                  ),
+                ],
+              ),
               child: Material(
                 color: Colors.transparent,
                 child: TextField(
                   decoration: InputDecoration(
                     constraints: BoxConstraints.loose(Size(300.w, 45.h)),
                     prefixIcon: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                            onTap: () {}, child: const Icon(Icons.search))),
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () {},
+                        child: const Icon(Icons.search),
+                      ),
+                    ),
                     hintText: "Find a brand",
                     suffixIcon: Material(
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () {},
-                        child: const Icon(
-                          Icons.mic,
-                        ),
+                        child: const Icon(Icons.mic),
                       ),
                     ),
                     border: InputBorder.none,

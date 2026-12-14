@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AnimatedScrollViewItem extends StatefulWidget {
-  const AnimatedScrollViewItem({
-    Key? key,
-    required this.child,
-  }) : super(key: key);
+  const AnimatedScrollViewItem({super.key, required this.child});
 
   final Widget child;
 
@@ -26,10 +23,7 @@ class _AnimatedScrollViewItemState extends State<AnimatedScrollViewItem>
     )..forward();
 
     _scaleAnimation = Tween<double>(begin: 0.5, end: 1).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeInOut,
-      ),
+      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
   }
 
@@ -42,10 +36,7 @@ class _AnimatedScrollViewItemState extends State<AnimatedScrollViewItem>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return ScaleTransition(
-      scale: _scaleAnimation,
-      child: widget.child,
-    );
+    return ScaleTransition(scale: _scaleAnimation, child: widget.child);
   }
 
   @override

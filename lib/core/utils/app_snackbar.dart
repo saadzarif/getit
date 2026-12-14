@@ -43,28 +43,23 @@ Container successSnackbar({
     alignment: Alignment.center,
     child: Text(
       content,
-      style: context.textStyles.mThick.copyWith(
-        color: CupertinoColors.white,
-      ),
+      style: context.textStyles.mThick.copyWith(color: CupertinoColors.white),
       textAlign: TextAlign.center,
     ),
   );
 }
 
-void showSnackbar(context, Widget snackBar) {
+void showSnackbar(BuildContext context, Widget snackBar) {
   FToast fToast = FToast().init(context);
   fToast.showToast(
     gravity: ToastGravity.BOTTOM,
-    isDismissable: true,
+    isDismissible: true,
     toastDuration: const Duration(seconds: 2),
     child: TweenAnimationBuilder(
       tween: Tween<double>(begin: 0, end: 1),
       duration: const Duration(milliseconds: 1400),
       builder: (context, value, child) {
-        return Opacity(
-          opacity: value.clamp(0, 1),
-          child: snackBar,
-        );
+        return Opacity(opacity: value.clamp(0, 1), child: snackBar);
       },
     ),
   );
